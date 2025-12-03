@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FB Campaign Budget Calculator
+
+A web-based calculator that helps performance marketers determine optimal daily and monthly budgets for Facebook/Meta ad campaigns based on historical performance data, target outcomes, and market conditions.
+
+## Features
+
+- **Budget Calculator** - Calculate optimal daily/monthly budgets based on target conversions
+- **Meta Ads Integration** - Import real campaign data directly from Facebook Ads API
+- **Budget Pacing** - 8-week ramp-up strategy with learning phase guidance
+- **ROI Projections** - Work backwards from revenue targets or ROAS goals
+- **Performance Scorecard** - Compare your metrics against industry benchmarks
+- **PDF Reports** - Generate professional client-ready budget reports
+- **Client Management** - Save calculations and manage multiple clients
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 + React + TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: Supabase (PostgreSQL)
+- **State Management**: Zustand
+- **Charts**: Recharts
+- **PDF Generation**: jsPDF
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- Supabase account
+- Meta Developer account (for Facebook Ads API integration)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/MarcelFernandez123/FB-Campaign-Calculator-.git
+cd fb-ads-calculator
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Update `.env.local` with your credentials:
+```
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+META_ACCESS_TOKEN=your_meta_access_token
+```
 
-## Learn More
+5. Set up the database:
+   - Go to your Supabase dashboard
+   - Run the SQL from `src/lib/database-setup.sql` in the SQL Editor
+   - Call the `/api/setup` endpoint to seed industry benchmarks
 
-To learn more about Next.js, take a look at the following resources:
+6. Run the development server:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+7. Open [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Replit
 
-## Deploy on Vercel
+1. Import from GitHub
+2. Add environment variables in Replit Secrets:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `META_ACCESS_TOKEN`
+3. Run `npm install && npm run build && npm start`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GET /api/meta/accounts` - Get connected Meta ad accounts
+- `GET /api/meta/insights` - Get campaign insights from Meta
+- `GET /api/benchmarks` - Get industry benchmarks
+- `GET/POST /api/clients` - Manage clients
+- `GET/POST /api/calculations` - Save/retrieve calculations
+- `POST /api/setup` - Seed benchmark data
+
+## Industry Benchmarks
+
+Pre-loaded benchmarks for:
+- Fitness/MMA
+- Cosmetics/Beauty
+- Healthcare/Chiropractic
+- Real Estate
+- E-commerce General
+- SaaS/Software
+- Education/Online Courses
+- Restaurant/Food Service
+- Legal Services
+- Home Services
+
+## License
+
+MIT
